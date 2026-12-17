@@ -1,15 +1,22 @@
 import { useState } from 'react'
 import type { ProductsPageProps } from '../types'
+import { productTitle } from '../translations'
 import Icon from '../components/Icon'
 import ProductList from '../components/ProductList'
 import RequestState from '../components/RequestState'
 import SearchForm from '../components/SearchForm'
 
+function normalize(text: string) {
+  return text.toLowerCase().replaceAll('ё', 'е')
+}
+
 export default function CatalogPage({ products, status, ...favorites }: ProductsPageProps) {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('default')
-  const searchTerm = query.toLowerCase()
-  const matches = products.filter(product => product.title.toLowerCase().includes(searchTerm))
+  const searchTerm = normalize(query)
+  const matches = products.filter(({ title }) =>
+    normalize(title).includes(searchTerm) || normalize(productTitle(title)).includes(searchTerm)
+  )
   if (sort === 'asc') matches.sort((a, b) => a.price - b.price)
   if (sort === 'desc') matches.sort((a, b) => b.price - a.price)
 

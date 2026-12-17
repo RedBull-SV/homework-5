@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 import type { ProductsPageProps } from '../types'
+import { productTitle } from '../translations'
 import CatalogLink from '../components/CatalogLink'
 import Category from '../components/Category'
 import Icon from '../components/Icon'
@@ -25,7 +26,7 @@ export default function ProductPage({ products, status, favoriteIds, onToggleFav
       <CatalogLink />
       <article className="mt-5 flex flex-col items-start rounded-3xl border border-line bg-white p-6 shadow-xs sm:p-10">
         <Category name={product.category} />
-        <h1 className="my-6 text-3xl font-bold tracking-tight wrap-anywhere sm:text-4xl">{product.title}</h1>
+        <h1 className="my-6 text-3xl font-bold tracking-tight wrap-anywhere sm:text-4xl">{productTitle(product.title)}</h1>
         <div className="flex w-full flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
           <p className="text-3xl font-bold">{product.price}</p>
           <button type="button" aria-pressed={isFavorite} onClick={() => onToggleFavorite(product.id)}

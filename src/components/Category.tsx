@@ -1,3 +1,4 @@
+import { categoryName } from '../translations'
 import Icon from './Icon'
 
 export default function Category({ name }: { name: string }) {
@@ -14,7 +15,7 @@ export default function Category({ name }: { name: string }) {
         data-[category=groceries]:bg-emerald-50 data-[category=groceries]:text-emerald-800"
     >
       <Icon name={icon} className="size-4" />
-      {name}
+      {categoryName(name)}
     </span>
   )
 }
