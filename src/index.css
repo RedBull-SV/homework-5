@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #1c1a32;
+  background: #f8f8fc;
+}
+
+@theme {
+  --color-brand: #6542e8;
+  --color-line: #e6e5ee;
+}
+
+button, select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline-color: var(--color-brand);
+  outline-offset: 3px;
+}
+
+.banner {
+  background: linear-gradient(110deg, #eeeaff 10%, #e6e1ff 60%, #d7ceff);
+}
+
+.layers {
+  transform: rotate(-12deg);
+}
+
+.layers div {
+  position: absolute;
+  width: 168px;
+  height: 168px;
+  border-radius: 34px;
+  background: linear-gradient(125deg, #977aff, #5830da);
+  box-shadow: inset 2px 2px 3px #ffffff80, 5px 5px #5531c5, 15px 20px 30px #4e27bd40;
+  transform: translate(-50%, -50%) scaleY(.55) rotate(45deg);
+}
+
+.layers div:first-child {
+  top: 38px;
+}
+
+.layers div:nth-child(2) {
+  background: linear-gradient(125deg, #faf9ff, #c0aeff);
+  box-shadow: inset 2px 2px 3px white, 5px 5px #a694fd, 12px 18px 22px #4421ad66;
+}
+
+.layers div:last-child {
+  top: -38px;
+  background: linear-gradient(125deg, #a591ff, #693df1);
+}

@@ -1,0 +1,55 @@
+import { useState } from 'react'
+import type { Product, RequestStatus } from '../types'
+import Icon from '../components/Icon'
+import ProductList from '../components/ProductList'
+import RequestState from '../components/RequestState'
+import SearchForm from '../components/SearchForm'
+
+interface CatalogPageProps {
+  products: Product[]
+  status: RequestStatus
+}
+
+export default function CatalogPage({ products, status }: CatalogPageProps) {
+  const [query, setQuery] = useState('')
+  const [sort, setSort] = useState('default')
+  const matches = products.filter(product => product.title.toLowerCase().includes(query.toLowerCase()))
+  if (sort === 'asc') matches.sort((a, b) => a.price - b.price)
+  if (sort === 'desc') matches.sort((a, b) => b.price - a.price)
+
+  return (
+    <>
+      <section className="banner relative isolate overflow-hidden rounded-3xl px-4 py-7 sm:p-9">
+        <div aria-hidden="true" className="layers absolute top-1/2 right-[16%] -z-10 hidden lg:block">
+          <div /><div /><div />
+        </div>
+        <h1 className="mb-5 text-3xl font-bold tracking-tight sm:text-[42px] sm:leading-tight">Каталог товаров</h1>
+        <SearchForm onSearch={setQuery} />
+      </section>
+
+      {status !== 'success' ? <RequestState status={status} /> : (
+        <section>
+          <div className="mt-7 mb-4 flex flex-wrap items-center justify-between gap-2 sm:mt-9 sm:mb-5">
+            <h2 className="flex items-center gap-2.5 text-xl font-bold tracking-tight sm:text-2xl">
+              {query ? 'Результаты поиска' : 'Все товары'}
+              <span className="rounded-lg bg-violet-100 px-2.5 py-1 text-sm font-semibold text-violet-800">{matches.length}</span>
+            </h2>
+            <label className="relative flex items-center gap-2 py-2 text-sm font-medium text-slate-600 hover:text-brand">
+              <Icon name="sort" className="size-4" />
+              <select aria-label="Сортировка" value={sort} onChange={event => setSort(event.target.value)}
+                className="cursor-pointer appearance-none pr-6">
+                <option value="default">По умолчанию</option>
+                <option value="asc">Сначала дешевле</option>
+                <option value="desc">Сначала дороже</option>
+              </select>
+              <Icon name="down" className="pointer-events-none absolute right-0 size-4" />
+            </label>
+          </div>
+          {matches.length > 0
+            ? <ProductList products={matches} />
+            : <p role="status" className="py-16 text-center text-lg">Ничего не найдено</p>}
+        </section>
+      )}
+    </>
+  )
+}
