@@ -27,7 +27,7 @@ button, select {
 }
 
 .layers {
-  transform: rotate(-12deg);
+  transform: rotate(-12deg) scale(.83);
 }
 
 .layers div {

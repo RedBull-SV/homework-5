@@ -3,9 +3,10 @@ import Icon from './Icon'
 
 interface SearchFormProps {
   onSearch: (query: string) => void
+  hasQuery: boolean
 }
 
-export default function SearchForm({ onSearch }: SearchFormProps) {
+export default function SearchForm({ onSearch, hasQuery }: SearchFormProps) {
   const [value, setValue] = useState('')
   const [error, setError] = useState('')
 
@@ -43,7 +44,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
           placeholder="Поиск по названию"
           className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-500 sm:text-base"
         />
-        {value && (
+        {(value || hasQuery) && (
           <button type="button" aria-label="Сбросить поиск" onClick={clearSearch}
             className="p-1 text-slate-500 hover:text-violet-700 sm:p-2">
             <Icon name="clear" />

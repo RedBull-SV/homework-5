@@ -1,19 +1,15 @@
 import { useState } from 'react'
-import type { Product, RequestStatus } from '../types'
+import type { ProductsPageProps } from '../types'
 import Icon from '../components/Icon'
 import ProductList from '../components/ProductList'
 import RequestState from '../components/RequestState'
 import SearchForm from '../components/SearchForm'
 
-interface CatalogPageProps {
-  products: Product[]
-  status: RequestStatus
-}
-
-export default function CatalogPage({ products, status }: CatalogPageProps) {
+export default function CatalogPage({ products, status, ...favorites }: ProductsPageProps) {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('default')
-  const matches = products.filter(product => product.title.toLowerCase().includes(query.toLowerCase()))
+  const searchTerm = query.toLowerCase()
+  const matches = products.filter(product => product.title.toLowerCase().includes(searchTerm))
   if (sort === 'asc') matches.sort((a, b) => a.price - b.price)
   if (sort === 'desc') matches.sort((a, b) => b.price - a.price)
 
@@ -23,8 +19,12 @@ export default function CatalogPage({ products, status }: CatalogPageProps) {
         <div aria-hidden="true" className="layers absolute top-1/2 right-[16%] -z-10 hidden lg:block">
           <div /><div /><div />
         </div>
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[32%] lg:block">
+          <Icon name="beauty" className="absolute top-[19%] left-[12%] size-9 fill-white stroke-white" />
+          <Icon name="beauty" className="absolute right-[13%] bottom-[23%] size-6 fill-white stroke-white" />
+        </div>
         <h1 className="mb-5 text-3xl font-bold tracking-tight sm:text-[42px] sm:leading-tight">Каталог товаров</h1>
-        <SearchForm onSearch={setQuery} />
+        <SearchForm onSearch={setQuery} hasQuery={Boolean(query)} />
       </section>
 
       {status !== 'success' ? <RequestState status={status} /> : (
@@ -46,7 +46,7 @@ export default function CatalogPage({ products, status }: CatalogPageProps) {
             </label>
           </div>
           {matches.length > 0
-            ? <ProductList products={matches} />
+            ? <ProductList products={matches} {...favorites} />
             : <p role="status" className="py-16 text-center text-lg">Ничего не найдено</p>}
         </section>
       )}
